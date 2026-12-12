@@ -6,7 +6,8 @@ Spaced-repetition Finnish vocabulary app. Started December 2026 by Ahmed, who is
 - A static web app (no build step): `index.html`, `styles.css`, `app.js`, `words.js`, `config.js`, `vendor/supabase.js` (supabase-js 2.119.2 UMD, pinned and vendored on purpose).
 - Installable PWA: `manifest.webmanifest`, `sw.js` (network-first for own files, cache fallback offline; bump `CACHE` when the file list changes), `icons/`.
 - Pages: `about.html` (method, word-list source, credits/licences), `privacy.html` (GDPR). Contact details come from `config.js`.
-- Hosting plan: GitHub Pages. Accounts and storage: Supabase (EU region). Setup steps for the user: `SETUP.md`. Database: `supabase/schema.sql`.
+- Hosting: GitHub Pages from https://github.com/ahmiinaik/sanakortit (main, root) → https://ahmiinaik.github.io/sanakortit/. Supabase project `sanakortit` (ref jbspsggpvqmixvpzmkpz, org Scanduix, eu-north-1 Stockholm), schema applied 2026-12-13. The Supabase security advisor flags `delete_my_account()` (SECURITY DEFINER callable by signed-in users): intentional, it only deletes the caller's own account.
+- Previously planned: GitHub Pages. Accounts and storage: Supabase (EU region). Setup steps for the user: `SETUP.md`. Database: `supabase/schema.sql`.
 - An earlier version lives as a Claude artifact (Claude-account sync, Claude voice). This folder is the standalone version and is now the main one.
 
 ## How the code works (app.js)
