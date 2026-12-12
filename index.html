@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Learn Finnish vocabulary with spaced repetition: the 1,000 most common words, typing practice and pronunciation.">
+<meta name="theme-color" content="#123f8c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sanakortit">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Sanakortit</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="wrap">
+  <div class="hrow">
+    <h1>Sanakortit</h1>
+    <div class="stats">
+      <div class="chip fire"><b id="streak">0</b><span>day<br>streak</span></div>
+      <div class="chip"><b id="today">0</b><span>cards today<div class="meter"><i id="meter"></i></div></span></div>
+    </div>
+  </div>
+  <div class="sync" id="sync"><span id="syncText">Saved on this device</span><button class="mini" id="signInChip" type="button" hidden>Sign in to sync</button><button class="mini" id="installBtn" type="button" hidden>Install app</button></div>
+  <div class="install" id="install" hidden><p><b>Put Sanakortit on your home screen.</b> iPhone (Safari): Share → Add to Home Screen. Android (Chrome): ⋮ → Add to Home screen. Then it opens with one tap.</p><button type="button" id="installX" aria-label="Dismiss">OK</button></div>
+  <nav role="tablist">
+    <button role="tab" id="t-study" aria-selected="true">Study</button>
+    <button role="tab" id="t-words" aria-selected="false">Words</button>
+    <button role="tab" id="t-progress" aria-selected="false">Progress</button>
+    <button role="tab" id="t-settings" aria-selected="false">Settings</button>
+  </nav>
+</header>
+
+<section id="p-study" class="study">
+  <div class="wrap">
+    <div class="qline"><span><b id="qNew">0</b> new</span><span><b id="qLearn">0</b> learning</span><span><b id="qRev">0</b> to review</span><button class="tgl" id="typeTgl" type="button" aria-pressed="true">Typing: on</button></div>
+    <article class="card" id="card">
+      <div class="ctop"><span class="lab" id="cLabel"></span><span id="cTopic"></span></div>
+      <div class="face" id="face">
+        <div class="word" id="cPrompt"></div>
+        <button class="spk" id="spkF" hidden type="button"></button>
+        <form id="typeForm" hidden><input class="typein" id="typeIn" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type the Finnish word"></form>
+        <div id="back" hidden style="display:contents">
+          <div class="hr"></div>
+          <div class="check" id="cCheck"></div><div class="fix" id="cFix"></div>
+          <div class="word ans" id="cAns"></div>
+          <button class="spk" id="spkB" hidden type="button"></button>
+          <div class="note" id="cNote"></div>
+        </div>
+      </div>
+      <div class="face done" id="done" hidden>
+        <h2>Valmis!</h2>
+        <p id="doneMsg"></p>
+        <p id="doneNext"></p>
+        <button class="big" id="moreBtn" type="button">Learn 5 more new words</button>
+      </div>
+    </article>
+    <p class="spkmsg" id="spkMsg" hidden></p>
+    <div class="ctrl">
+      <button class="big" id="showBtn" type="button">Show answer</button>
+      <div class="grades" id="grades" hidden>
+        <button class="g1" data-g="1" type="button">Again<small id="i1"></small></button>
+        <button class="g2" data-g="2" type="button">Hard<small id="i2"></small></button>
+        <button class="g3" data-g="3" type="button">Good<small id="i3"></small></button>
+        <button class="g4" data-g="4" type="button">Easy<small id="i4"></small></button>
+      </div>
+      <div class="sub"><span id="keys">Space shows the answer · 1–4 to grade</span><span><button class="link" id="knowBtn" type="button" hidden>I already know this</button> <button class="link" id="undoBtn" type="button" disabled style="margin-left:14px">Undo</button></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="p-words" class="wrap pane" hidden>
+  <div class="cols">
+    <div class="box">
+      <h2>Add words</h2>
+      <form id="addForm">
+        <label for="aFi">Finnish</label><input class="inp" id="aFi" required autocomplete="off" autocapitalize="off">
+        <label for="aEn">English</label><input class="inp" id="aEn" required autocomplete="off">
+        <label for="aNote">Note (optional)</label><input class="inp" id="aNote" autocomplete="off" placeholder="e.g. type 1 · minä puhun">
+        <label for="aTopic">Topic</label><input class="inp" id="aTopic" list="topicList" autocomplete="off">
+        <button class="btn" type="submit">Add word</button>
+      </form>
+      <label for="bulk" style="margin-top:22px">Add many at once</label>
+      <textarea class="inp" id="bulk" placeholder="koira = dog&#10;kissa = cat&#10;asua = to live"></textarea>
+      <p class="hint2">One word per line: Finnish = English. They go into the topic above.</p>
+      <button class="btn alt" id="bulkBtn" type="button">Add all</button>
+      <p class="hint2" id="addMsg" aria-live="polite"></p>
+      <datalist id="topicList"></datalist>
+    </div>
+    <div>
+      <h2>All words</h2>
+      <input class="inp" id="search" type="search" placeholder="Search Finnish or English" autocomplete="off">
+      <p class="hint2" id="listInfo"></p>
+      <div class="list" id="list"></div>
+    </div>
+  </div>
+</section>
+
+<section id="p-progress" class="wrap pane" hidden>
+  <h2>Last 12 weeks</h2>
+  <div class="heat" id="heat"></div>
+  <div class="legend"><span><i style="background:var(--line)"></i>none</span><span><i style="background:#ffd9a3"></i>1–9</span><span><i style="background:#f8b75a"></i>10–29</span><span><i style="background:var(--berry)"></i>30–59</span><span><i style="background:#c76f00"></i>60+ cards</span></div>
+  <div class="nums" id="nums"></div>
+  <h3>By topic</h3>
+  <div class="legend"><span><i style="background:#9fbdf0"></i>started</span><span><i style="background:var(--lake)"></i>known (3+ weeks interval)</span></div>
+  <div class="bars" id="bars" style="margin-top:8px"></div>
+</section>
+
+<section id="p-settings" class="wrap pane" hidden>
+  <div class="set"><h2>Account</h2><div id="account"></div></div>
+  <div class="set"><h2>Daily study</h2>
+    <label for="sNew">New words per day</label>
+    <select class="inp" id="sNew" style="max-width:220px"><option>5</option><option>10</option><option>15</option><option>20</option><option>30</option></select>
+    <p class="hint2">10 a day is about 300 new words a month. Reviews are always shown on top.</p>
+  </div>
+  <div class="set"><h3>Card direction</h3>
+    <div class="opts">
+      <label><input type="radio" name="dir" value="fe">Finnish → English</label>
+      <label><input type="radio" name="dir" value="ef">English → Finnish</label>
+      <label><input type="radio" name="dir" value="both">Both</label>
+    </div>
+    <label for="sType">Type your answers</label>
+    <select class="inp" id="sType" style="max-width:340px"><option value="off">Off: just reveal and grade</option><option value="ef">On English → Finnish cards</option><option value="all">On all cards</option></select>
+    <p class="hint2">Typing is forgiving: a missing dot (a for ä, o for ö) or a small typo still counts, and the letters to fix are highlighted. For English, any one of the meanings is enough, and "to" or "a/the" are optional. Typing Finnish trains spelling for the YKI writing test.</p>
+  </div>
+  <div class="set"><h3>Pronunciation</h3>
+    <button class="btn alt" id="voiceTest" type="button">Test: "Hyvää huomenta"</button>
+    <p class="hint2" id="voiceInfo"></p>
+    <p class="hint2">Words are read by your device's own Finnish voice. If there is none, add it: iPhone/Mac: Settings → Accessibility → Spoken Content → Voices; Android: Settings → Text-to-speech. Check that the phone is not on silent.</p>
+  </div>
+  <div class="set"><h3>Topics for new words</h3><div class="opts" id="topicOpts"></div></div>
+  <div class="set"><h3>Install on your phone</h3>
+    <p class="hint2" style="font-size:15px">iPhone (Safari): Share → Add to Home Screen. Android (Chrome): menu ⋮ → Install app or Add to Home screen. It then opens like an app and works offline.</p>
+  </div>
+  <div class="set"><h3>Backup</h3>
+    <button class="btn alt" id="copyBtn" type="button">Copy backup</button>
+    <textarea class="inp" id="backup" style="margin-top:10px" placeholder="Paste a backup here to restore it"></textarea>
+    <button class="btn alt" id="restoreBtn" type="button">Restore from backup</button>
+    <button class="btn warn" id="resetBtn" type="button" style="margin-left:8px">Reset all progress</button>
+    <p class="hint2" id="setMsg" aria-live="polite"></p>
+  </div>
+  <div class="set"><h3>Showing the app to someone?</h3>
+    <button class="btn alt" id="demoBtn" type="button">Fill with demo progress</button>
+    <p class="hint2">Adds three weeks of sample study history so the Progress screen has something to show. Only on this device, never in an account. Reset all progress removes it.</p>
+  </div>
+  <div class="set" id="fbBox" hidden><h3>Tell us what you think</h3>
+    <form id="fbForm">
+      <label for="fbRole">I am a</label>
+      <select class="inp" id="fbRole" style="max-width:260px"><option value="teacher">Finnish teacher</option><option value="learner">Learner</option><option value="other">Other</option></select>
+      <label>How useful would this be for learners?</label>
+      <div class="opts" role="radiogroup"><label><input type="radio" name="fbRate" value="1">1</label><label><input type="radio" name="fbRate" value="2">2</label><label><input type="radio" name="fbRate" value="3">3</label><label><input type="radio" name="fbRate" value="4">4</label><label><input type="radio" name="fbRate" value="5">5 very useful</label></div>
+      <label for="fbText">What works, what is missing, what would you change?</label>
+      <textarea class="inp" id="fbText" maxlength="4000"></textarea>
+      <label for="fbContact">Email if you are happy to be contacted (optional)</label>
+      <input class="inp" id="fbContact" type="email" autocomplete="email">
+      <button class="btn" type="submit">Send feedback</button>
+      <p class="hint2" id="fbMsg" aria-live="polite"></p>
+    </form>
+  </div>
+  <p class="hint2 links"><a href="about.html">About Sanakortit and credits</a> · <a href="privacy.html">Privacy</a></p>
+</section>
+
+<script src="config.js"></script>
+<script src="vendor/supabase.js"></script>
+<script src="words.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

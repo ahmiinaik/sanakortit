@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123f8c">
+<title>About Sanakortit</title>
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="wrap doc">
+<p><a href="./">← Back to Sanakortit</a></p>
+<h1>About Sanakortit</h1>
+<p class="lead">Sanakortit ("word cards") is a free vocabulary trainer for adults learning Finnish, built around one goal: reaching the B1 level needed for the YKI intermediate test and Finnish citizenship.</p>
+
+<h2>How it works</h2>
+<ul>
+<li><b>Spaced repetition.</b> After each card the learner grades their recall: Again, Hard, Good or Easy. New words come back after 1 and 10 minutes, then after a day, and then at growing intervals (days, weeks, months). Words that are hard come back sooner; easy ones wait longer. This is the same principle as Anki and similar tools.</li>
+<li><b>Typing, with forgiving checking.</b> Learners can type the answer in either direction. A missing dot (a for ä, o for ö) or one small typo still counts, and the letters to fix are highlighted. For English answers any one of the listed meanings is accepted.</li>
+<li><b>A small daily habit.</b> 10 new words a day by default, a streak counter and a 10-card daily minimum, so a busy day still counts.</li>
+<li><b>Pronunciation.</b> Each Finnish word can be heard using the device's own Finnish voice.</li>
+<li><b>Own words.</b> Learners can add the words from their course book, chapter by chapter. These come first among new words.</li>
+</ul>
+
+<h2>The word lists</h2>
+<ul>
+<li><b>Top 1000.</b> The 1,000 most frequent Finnish words, counted in their dictionary form (olen, olet and on all count as olla). Frequencies come from two openly licensed collections of annotated Finnish text: the Turku Dependency Treebank (news, Wikipedia, blogs, fiction and more) and FinnTreeBank (example sentences from the Finnish reference grammar). Proper names and numbers were left out, and so were EU and legal terms that are frequent only because of parliamentary texts. Because the sources are written Finnish, spoken forms (mä, sä, tykätä) rank lower than they would in conversation.</li>
+<li><b>Starter topics.</b> About 340 beginner words in 16 everyday topics (greetings, numbers, family, food, home, town, time, verbs with their verb type, and so on). About 200 of the top 1000 words are among them, so each word appears once.</li>
+<li>The English meanings and short notes were written for this project. Corrections are very welcome through the feedback form in Settings.</li>
+</ul>
+
+<h2>Feedback from teachers</h2>
+<p>We are asking Finnish teachers whether this approach helps learners and what is missing. Please use <b>Settings → Tell us what you think</b> in the app, or contact <span data-contact>the maintainer</span>.</p>
+
+<h2>Credits and licences</h2>
+<ul>
+<li>Word frequencies: <a href="https://universaldependencies.org/treebanks/fi_tdt/">UD Finnish TDT</a>, based on the Turku Dependency Treebank by the TurkuNLP group, University of Turku. Licence: <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</li>
+<li>Word frequencies: <a href="https://universaldependencies.org/treebanks/fi_ftb/">UD Finnish FTB</a>, based on FinnTreeBank 1 (FIN-CLARIN), example sentences from the reference grammar Iso suomen kielioppi (VISK). Licence: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</li>
+<li>The ranked word list derived from these sources is shared under CC BY-SA 4.0.</li>
+<li>Accounts and storage: <a href="https://supabase.com">Supabase</a> (supabase-js, MIT licence).</li>
+<li>Fonts: Archivo and Inter from Google Fonts (SIL Open Font Licence).</li>
+</ul>
+<p class="hint2"><a href="privacy.html">Privacy</a></p>
+</main>
+<script src="config.js"></script>
+<script>{const c=window.SANAKORTIT_CONFIG||{};for(const el of document.querySelectorAll('[data-contact]')){if(c.contactEmail){const a=document.createElement('a');a.href='mailto:'+c.contactEmail;a.textContent=(c.contactName?c.contactName+', ':'')+c.contactEmail;el.replaceChildren(a)}}}</script>
+</body>
+</html>

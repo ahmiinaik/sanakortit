@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123f8c">
+<title>Sanakortit privacy</title>
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="wrap doc">
+<p><a href="./">← Back to Sanakortit</a></p>
+<h1>Privacy</h1>
+<p class="lead">Sanakortit stores as little as it can: your email address if you create an account, and your study progress.</p>
+
+<h2>Without an account</h2>
+<p>Everything stays in your browser on this device. Nothing is sent to us.</p>
+
+<h2>With an account</h2>
+<ul>
+<li><b>What we store:</b> your email address (to sign you in) and your study progress: which cards you have studied and when they are due, your daily study counts, your settings and any words you added yourself.</li>
+<li><b>Why:</b> only to let you sign in and continue on any device. We do not sell data, show ads or use tracking cookies.</li>
+<li><b>Where:</b> in a database run by Supabase, in a data centre in the European Union. Sign-in emails are sent through Supabase.</li>
+<li><b>Who can see it:</b> database rules allow each account to read and change only its own progress. The maintainer can technically access the database to keep the service running.</li>
+<li><b>How long:</b> until you delete your account. <b>Settings → Account → Delete my account and data</b> removes your account and progress permanently.</li>
+</ul>
+
+<h2>Feedback form</h2>
+<p>If you send feedback, we store what you write, your rating and role, and the email address only if you give one. It is used to improve the app.</p>
+
+<h2>Your rights</h2>
+<p>Under the EU General Data Protection Regulation you can ask to see, correct, export or delete your data. You can delete it yourself in Settings, use Backup to copy it, or contact <span data-contact>the maintainer (contact details to be added before public release)</span>.</p>
+<p class="hint2">Last updated: December 2026.</p>
+</main>
+<script src="config.js"></script>
+<script>{const c=window.SANAKORTIT_CONFIG||{};for(const el of document.querySelectorAll('[data-contact]')){if(c.contactEmail){const a=document.createElement('a');a.href='mailto:'+c.contactEmail;a.textContent=(c.contactName?c.contactName+', ':'')+c.contactEmail;el.replaceChildren(a)}}}</script>
+</body>
+</html>
